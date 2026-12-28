@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoonu Marché - Le chemin du marché</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; }
+        header {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; color: white; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .container { padding: 40px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .container h2 { font-size: 2em; color: #2E7D32; margin-bottom: 30px; }
+        .search-form { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        .search-form input { width: 300px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; }
+        .search-form button { padding: 10px 20px; background-color: #2E7D32; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .produit { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+        .produit:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .produit img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+        .produit h3 { color: #2E7D32; font-size: 1.4em; margin-bottom: 10px; }
+        .produit p { font-size: 1.2em; font-weight: bold; color: #444; margin-bottom: 15px; }
+        .produit label { display: block; margin-bottom: 5px; font-size: 0.9em; color: #666; }
+        .produit input[type="number"] { width: 70px; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; text-align: center; }
+        .btn-commander {
+            display: block; width: 100%; margin-top: 15px; padding: 12px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white; text-decoration: none; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 1em; cursor: pointer; transition: opacity 0.3s;
+        }
+        .btn-commander:hover { opacity: 0.9; }
+        .apropos-section {
+            margin-top: 60px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+        .apropos-section h2 { color: #2E7D32; margin-bottom: 15px; text-align: center; }
+        .apropos-section p { line-height: 1.7; margin-bottom: 15px; }
+        .contact-box { background: #f4f6f9; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .contact-box h3 { color: #2E7D32; margin-bottom: 10px; }
+        .contact-box a { color: #2E7D32; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Yoonu Marché</h1>
+        <p>Le chemin du marché</p>
+    </header>
+
+    <div class="container">
+        <form method="GET" action="/" class="search-form">
+            <input type="text" name="search" placeholder="Rechercher un produit..." value="{{ request.args.get('search', '') }}">
+            <button type="submit">Rechercher</button>
+        </form>
+
+        <h2>Nos produits</h2>
+        <div class="produits">
+            {% for produit in produits %}
+            <div class="produit">
+                {% if produit.photo %}
+                <img src="{{ url_for('static', filename='images/' + produit.photo) }}" alt="{{ produit.nom }}">
+                {% endif %}
+                <h3>{{ produit.nom }}</h3>
+                <p>{{ "%.0f"|format(produit.prix) }} FCFA / unité</p>
+
+                <form method="POST" action="/enregistrer_commande" class="form-commande" data-nom="{{ produit.nom }}" data-prix="{{ produit.prix }}">
+    <input type="hidden" name="produit_id" value="{{ produit.id }}">
+    <label>Quantité :</label>
+    <input type="number" name="quantite" id="qte-{{ produit.id }}" value="1" min="1">
+    <button type="submit" class="btn-commander">Commander via WhatsApp</button>
+</form>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="apropos-section">
+            <h2>À propos de Yoonu Marché</h2>
+            <p><strong>Yoonu Marché</strong> est une plateforme sénégalaise qui met en relation les fournisseurs et les clients. Notre mission est de simplifier le commerce local en offrant une vitrine en ligne aux produits du quotidien (poulet, huile, riz, etc.).</p>
+            <p>Nous travaillons avec des fournisseurs locaux de confiance pour vous garantir des produits frais et de qualité, à des prix abordables.</p>
+            <p>Commandez facilement via WhatsApp et recevez vos produits rapidement.</p>
+
+            <div class="contact-box">
+                <h3>Contact</h3>
+                <p><strong>Téléphone / WhatsApp :</strong> <a href="https://wa.me/221781729643">78 172 96 43</a></p>
+                <p><strong>Email :</strong> ngosseyade575@gmail.com</p>
+                <p><strong>Adresse :</strong> Cité Djily Mbaye, Dakar</p>
+            </div>
+            <div class="paiement-box" style="background: #f4f6f9; padding: 20px; border-radius: 8px; margin-top: 20px;">
+    <h3 style="color: #2E7D32;">Paiement</h3>
+    <p><strong>Wave :</strong> 78 172 96 43 (Ngossé Yade)</p>
+    <p><strong>Orange Money :</strong> 78 172 96 43</p>
+</div>
+        </div>
+    </div>
+
+    <script>
+document.querySelectorAll('.form-commande').forEach(function(form) {
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        var nom = form.getAttribute('data-nom');
+        var prix = parseFloat(form.getAttribute('data-prix'));
+        var quantite = form.querySelector('input[name="quantite"]').value;
+        var total = quantite * prix;
+        var message = "Bonjour, je souhaite commander : " + nom + " - Quantité : " + quantite + " - Total : " + total + " FCFA. Je paierai par Wave au 78 172 96 43 (Ngossé Yade).";
+        var url = "https://wa.me/221781729643?text=" + encodeURIComponent(message);
+
+        window.open(url, '_blank');
+
+        setTimeout(function() {
+            form.submit();
+        }, 100);
+    });
+});
+</script>
+</body>
+</html>

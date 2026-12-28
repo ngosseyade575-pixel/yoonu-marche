@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Commander - Yoonu Marché</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        header { background-color: #2E7D32; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, textarea, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #2E7D32; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Commander {{ produit.nom }}</h1>
+        <p>Prix : {{ "%.0f"|format(produit.prix) }} FCFA</p>
+    </header>
+    <div class="container">
+        <form method="POST" action="/commander/{{ produit.id }}">
+            <label>Nom complet</label>
+            <input type="text" name="nom" required>
+
+            <label>Téléphone</label>
+            <input type="text" name="telephone" required>
+
+            <label>Adresse de livraison</label>
+            <textarea name="adresse" required></textarea>
+
+            <label>Quantité</label>
+            <input type="number" name="quantite" value="1" min="1" required>
+
+            <button type="submit">Valider la commande</button>
+        </form>
+    </div>
+</body>
+</html>

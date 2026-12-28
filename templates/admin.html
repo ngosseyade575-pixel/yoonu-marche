@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Yoonu Marché</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.2em;
+        }
+        header p {
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        form label {
+            font-size: 0.9em;
+            color: #555;
+        }
+        form input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        form button {
+            padding: 8px 16px;
+            background-color: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        form button:hover {
+            opacity: 0.9;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95em;
+        }
+        th {
+            background-color: #2E7D32;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .statut {
+            font-weight: bold;
+        }
+        .en_attente {
+            color: orange;
+        }
+        .confirmée {
+            color: blue;
+        }
+        .livrée {
+            color: green;
+        }
+        .annulée {
+            color: red;
+        }
+        .statut a {
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tableau de bord Admin</h1>
+        <p>Yoonu Marché - Suivi des commandes</p>
+    </header>
+
+    <div class="container">
+        <h2>Ajouter un produit</h2>
+        <form method="POST" action="/admin/ajouter_produit">
+            <label>Nom :</label>
+            <input type="text" name="nom" required>
+
+            <label>Description :</label>
+            <input type="text" name="description">
+
+            <label>Prix (FCFA) :</label>
+            <input type="number" name="prix" step="0.01" required>
+
+            <label>Quantité :</label>
+            <input type="number" name="quantite" required>
+
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <hr>
+        <h2>Rechercher un produit</h2>
+<form method="GET" action="/admin">
+    <label>Rechercher :</label>
+    <input type="text" name="search" placeholder="Nom du produit...">
+    <button type="submit">Rechercher</button>
+</form>
+<hr>
+
+        <h2>Liste des commandes</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Montant total</th>
+                    <th>Commission (10%)</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                    <th>Adresse</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for commande in commandes %}
+                <tr>
+                    <td>{{ commande.id }}</td>
+                    <td>{{ commande.produit_nom }}</td>
+                    <td>{{ commande.quantite }}</td>
+                    <td>{{ "%.0f"|format(commande.montant_total|float) }} FCFA</td>
+                    <td>{{ "%.0f"|format((commande.montant_total|float) * 0.1) }} FCFA</td>
+                    <td class="statut {{ commande.statut }}">
+                        <strong>{{ commande.statut }}</strong>
+                        <br>
+                        <a href="/admin/statut/{{ commande.id }}/en_attente" title="En attente">⏳</a>
+                        <a href="/admin/statut/{{ commande.id }}/confirme" title="Confirme">✅</a>
+                        <a href="/admin/statut/{{ commande.id }}/livrée" title="Livrée">🚚</a>
+                        <a href="/admin/statut/{{ commande.id }}/annulée" title="Annulée">❌</a>
+                    </td>
+                    <td>{{ commande.date_commande }}</td>
+                    <td>{{ commande.adresse_livraison }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

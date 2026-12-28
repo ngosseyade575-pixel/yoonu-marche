@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - Yoonu Marché</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        header { background-color: #2E7D32; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #2E7D32; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Inscription</h1>
+        <p>Créez votre compte sur Yoonu Marché</p>
+    </header>
+    <div class="container">
+        <form method="POST">
+            <label>Nom complet</label>
+            <input type="text" name="nom" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Mot de passe</label>
+            <input type="password" name="mot_de_passe" required>
+
+            <label>Rôle</label>
+            <select name="role" required>
+                <option value="client">Client</option>
+                <option value="fournisseur">Fournisseur</option>
+            </select>
+
+            <label>Téléphone</label>
+            <input type="text" name="telephone">
+
+            <button type="submit">S'inscrire</button>
+        </form>
+    </div>
+</body>
+</html>
