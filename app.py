@@ -5,13 +5,14 @@ app = Flask(__name__)
 
 # Connexion à la base de données MySQL
 db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="",
-    database="yoonu_marche",
-    charset="utf8mb4"
+    host="hayabusa.proxy.rlwy.net",
+    user="yoonu",
+    password="Yoonu2026!",
+    database="railway",
+    port=32455,
+    charset="utf8mb4",
+    auth_plugin="caching_sha2_password"
 )
-
 # ──────────────────────────────────────────────
 # ACCUEIL (catalogue + recherche)
 # ──────────────────────────────────────────────
