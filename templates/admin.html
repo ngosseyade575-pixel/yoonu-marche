@@ -7,26 +7,16 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; }
-
-        header {
-            background: linear-gradient(135deg, #2E7D32, #1B5E20);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+        header { background: linear-gradient(135deg, #2E7D32, #1B5E20); color: white; padding: 30px 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         header h1 { font-size: 2.2em; color: white; }
         header p { opacity: 0.9; margin-top: 5px; }
-
         .container { padding: 30px 20px; max-width: 1200px; margin: 0 auto; }
         h2 { color: #2E7D32; margin-bottom: 15px; }
-
         form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
         form label { font-size: 0.9em; color: #555; }
         form input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95em; }
         form button { padding: 8px 16px; background-color: #2E7D32; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
         form button:hover { opacity: 0.9; }
-
         hr { margin: 20px 0; border: none; border-top: 1px solid #ddd; }
     </style>
 </head>
@@ -65,6 +55,10 @@
             <input type="text" name="search" placeholder="Nom du produit...">
             <button type="submit">Rechercher</button>
         </form>
+
+        <hr>
+
+        <p><a href="/logout_admin">Déconnexion</a></p>
     </div>
 </body>
 </html>

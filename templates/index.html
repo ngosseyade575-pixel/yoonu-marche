@@ -7,35 +7,17 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; }
-
-        header {
-            background: linear-gradient(135deg, #2E7D32, #1B5E20);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+        header { background: linear-gradient(135deg, #2E7D32, #1B5E20); color: white; padding: 40px 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         header h1 { font-size: 2.5em; margin-bottom: 10px; color: white; }
         header p { font-size: 1.2em; opacity: 0.9; }
-
-        .intro {
-            background: #e8f5e9;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px auto;
-            max-width: 900px;
-            text-align: center;
-        }
+        .intro { background: #e8f5e9; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 900px; text-align: center; }
         .intro h2 { color: #2E7D32; margin-bottom: 10px; }
         .intro p { color: #333; line-height: 1.6; }
-
         .container { padding: 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
         .container h2 { font-size: 2em; color: #2E7D32; margin-bottom: 30px; }
-
         .search-form { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
         .search-form input { width: 300px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; }
         .search-form button { padding: 10px 20px; background-color: #2E7D32; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-
         .produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
         .produit { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
         .produit:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
@@ -44,30 +26,14 @@
         .produit p { font-size: 1.2em; font-weight: bold; color: #444; margin-bottom: 15px; }
         .produit label { display: block; margin-bottom: 5px; font-size: 0.9em; color: #666; }
         .produit input[type="number"] { width: 70px; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; text-align: center; }
-
-        .btn-commander {
-            display: block; width: 100%; margin-top: 15px; padding: 12px;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: white; text-decoration: none; border: none; border-radius: 8px;
-            font-weight: bold; font-size: 1em; cursor: pointer; transition: opacity 0.3s;
-        }
+        .btn-commander { display: block; width: 100%; margin-top: 15px; padding: 12px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; text-decoration: none; border: none; border-radius: 8px; font-weight: bold; font-size: 1em; cursor: pointer; transition: opacity 0.3s; }
         .btn-commander:hover { opacity: 0.9; }
-
-        .apropos-section {
-            margin-top: 60px;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            text-align: left;
-        }
+        .apropos-section { margin-top: 60px; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: left; }
         .apropos-section h2 { color: #2E7D32; margin-bottom: 15px; text-align: center; }
         .apropos-section p { line-height: 1.7; margin-bottom: 15px; }
         .contact-box { background: #f4f6f9; padding: 20px; border-radius: 8px; margin-top: 20px; }
         .contact-box h3 { color: #2E7D32; margin-bottom: 10px; }
         .contact-box a { color: #2E7D32; text-decoration: none; font-weight: bold; }
-        .paiement-box { background: #f4f6f9; padding: 20px; border-radius: 8px; margin-top: 20px; }
-        .paiement-box h3 { color: #2E7D32; margin-bottom: 10px; }
     </style>
 </head>
 <body>
@@ -97,20 +63,19 @@
                 <h3>{{ produit.nom }}</h3>
                 <p>{{ "%.0f"|format(produit.prix) }} FCFA / unité</p>
 
-                <form method="POST" action="/enregistrer_commande"
-                      onsubmit='ouvrirWhatsApp(event, {{ produit.nom|tojson }}, {{ produit.prix }}, "qte-{{ produit.id }}")'>
-                    <input type="hidden" name="produit_id" value="{{ produit.id }}">
-                    <label>Quantité :</label>
-                    <input type="number" name="quantite" id="qte-{{ produit.id }}" value="1" min="1">
-                    <button type="submit" class="btn-commander">Commander via WhatsApp</button>
-                </form>
+                <form method="POST" action="/enregistrer_commande" class="form-commande" data-nom="{{ produit.nom }}" data-prix="{{ produit.prix }}" data-id="{{ produit.id }}">
+    <input type="hidden" name="produit_id" value="{{ produit.id }}">
+    <label>Quantité :</label>
+    <input type="number" name="quantite" id="qte-{{ produit.id }}" value="1" min="1">
+    <button type="submit" class="btn-commander">Commander via WhatsApp</button>
+</form>
             </div>
             {% endfor %}
         </div>
 
         <div class="apropos-section">
             <h2>À propos de Yoonu Marché</h2>
-            <p><strong>Yoonu Marché</strong> est votre boutique en ligne spécialisée dans les épices et les fruits de mer. Nous sélectionnons les meilleurs produits pour vous, à des prix abordables, et vous les livrons partout .</p>
+            <p><strong>Yoonu Marché</strong> est votre boutique en ligne spécialisée dans les épices et les fruits de mer. Nous sélectionnons les meilleurs produits pour vous, à des prix abordables, et vous les livrons partout.</p>
             <p>Commandez facilement via WhatsApp et recevez vos produits rapidement.</p>
 
             <div class="contact-box">
@@ -119,22 +84,30 @@
                 <p><strong>Email :</strong> ngosseyade575@gmail.com</p>
                 <p><strong>Adresse :</strong> Cité Djily Mbaye, Dakar</p>
             </div>
-
         </div>
     </div>
-
-    <script>
-    function ouvrirWhatsApp(event, nom, prix, idQte) {
+<script>
+document.querySelectorAll('.form-commande').forEach(function(form) {
+    form.addEventListener('submit', function(event) {
         event.preventDefault();
-        var quantite = document.getElementById(idQte).value;
+
+        var nom = form.getAttribute('data-nom');
+        var prix = parseFloat(form.getAttribute('data-prix'));
+        var id = form.getAttribute('data-id');
+        var quantite = form.querySelector('input[name="quantite"]').value;
         var total = quantite * prix;
-        var message = "Bonjour, je souhaite commander : " + nom + " - Quantité : " + quantite + " - Total : " + total + " FCFA. Je paierai par Wave au 78 172 96 43.";
+
+        var message = "Bonjour, je souhaite commander : " + nom + " - Quantité : " + quantite + " - Total : " + total + " FCFA.";
         var url = "https://wa.me/221781729643?text=" + encodeURIComponent(message);
+
         window.open(url, '_blank');
+
         setTimeout(function() {
-            event.target.submit();
+            form.submit();
         }, 100);
-    }
-    </script>
+    });
+});
+</script>
+    
 </body>
 </html>

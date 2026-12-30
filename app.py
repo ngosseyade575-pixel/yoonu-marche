@@ -1,9 +1,10 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
 import mysql.connector
 
 app = Flask(__name__)
+app.secret_key = 'yoonu_secret_2026'
 
-# Connexion à la base de données MySQL
+# Connexion à la base de données Railway
 db = mysql.connector.connect(
     host="hayabusa.proxy.rlwy.net",
     user="yoonu",
@@ -13,6 +14,7 @@ db = mysql.connector.connect(
     charset="utf8mb4",
     auth_plugin="caching_sha2_password"
 )
+
 # ──────────────────────────────────────────────
 # ACCUEIL (catalogue + recherche)
 # ──────────────────────────────────────────────
@@ -54,10 +56,31 @@ def enregistrer_commande():
     return redirect('/')
 
 # ──────────────────────────────────────────────
+# SÉCURITÉ ADMIN
+# ──────────────────────────────────────────────
+@app.route('/login_admin', methods=['GET', 'POST'])
+def login_admin():
+    if request.method == 'POST':
+        mot_de_passe = request.form['mot_de_passe']
+        if mot_de_passe == 'Yoonu2026!':
+            session['admin'] = True
+            return redirect('/admin')
+        else:
+            return "Mot de passe incorrect", 401
+    return render_template('login_admin.html')
+
+@app.route('/logout_admin')
+def logout_admin():
+    session.pop('admin', None)
+    return redirect('/')
+
+# ──────────────────────────────────────────────
 # ADMIN (tableau de bord + recherche)
 # ──────────────────────────────────────────────
 @app.route('/admin')
 def admin():
+    if not session.get('admin'):
+        return redirect('/login_admin')
     search = request.args.get('search', '')
     cursor = db.cursor(dictionary=True)
     if search:
@@ -101,7 +124,7 @@ def changer_statut(commande_id, nouveau_statut):
     return redirect('/admin')
 
 # ──────────────────────────────────────────────
-# AJOUTER UN PRODUIT (depuis l'admin)
+# AJOUTER UN PRODUIT
 # ──────────────────────────────────────────────
 @app.route('/admin/ajouter_produit', methods=['POST'])
 def ajouter_produit():
@@ -119,27 +142,6 @@ def ajouter_produit():
     db.commit()
     cursor.close()
     return redirect('/admin')
-
-# ──────────────────────────────────────────────
-# FOURNISSEUR (optionnel)
-# ──────────────────────────────────────────────
-@app.route('/fournisseur', methods=['GET', 'POST'])
-def fournisseur():
-    if request.method == 'POST':
-        nom = request.form['nom']
-        description = request.form['description']
-        prix = float(request.form['prix'])
-        quantite = int(request.form['quantite'])
-
-        cursor = db.cursor()
-        cursor.execute(
-            "INSERT INTO produits (nom, description, prix, quantite) VALUES (%s, %s, %s, %s)",
-            (nom, description, prix, quantite)
-        )
-        db.commit()
-        cursor.close()
-        return redirect('/')
-    return render_template('fournisseur.html')
 
 # ──────────────────────────────────────────────
 if __name__ == '__main__':
